@@ -1,0 +1,10 @@
+{
+  "id": "skin-switcher",
+  "name": "Skin Switcher",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Six artistic UI skins with 50+ palettes, custom color pickers, View Transition note animations, weather effects, and interactive widgets.",
+  "author": "riliqueli",
+  "authorUrl": "https://github.com/riliqueli",
+  "isDesktopOnly": false
+}
