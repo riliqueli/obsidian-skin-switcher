@@ -3243,7 +3243,7 @@ body.skin-aether .mod-root .art-panel-eyebrow { color: var(--art-a); }
 body.skin-aether .mod-root :is(.art-panel-title, .art-panel-hint) { display: none; }
 body.skin-aether .mod-root button.art-orb { flex: 0 0 22px; width: 22px; height: 22px; opacity: 1; color: var(--art-a); pointer-events: auto; }
 body.skin-aether .mod-root .art-reading-rail { top: 0; bottom: auto; }
-body.skin-aether .mod-root .workspace-leaf-content:has(> .art-panel) :is(.markdown-source-view .cm-sizer, .markdown-preview-sizer) { padding-top: 112px; }
+body.skin-aether .mod-root .workspace-leaf-content:has(> .art-panel) :is(.markdown-source-view .cm-sizer, .markdown-preview-sizer) { padding-top: clamp(168px, 23vh, 230px); }
 body.skin-aether .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content {
   background:
     radial-gradient(circle at 0 50%, var(--art-b) 0 46px, transparent 47px) 0 78% / 46px 92px no-repeat,
