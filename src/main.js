@@ -1857,6 +1857,7 @@ module.exports = class SkinSwitcherPlugin extends Plugin {
     this.debouncers = [];
     for (const id of this.pendingTimers || []) clearTimeout(id);
     if (this.pendingTimers) this.pendingTimers.clear();
+    this.repatternTimer = null;
     if (this.activeDragCleanup) {
       this.activeDragCleanup();
       this.activeDragCleanup = null;
@@ -1934,9 +1935,15 @@ module.exports = class SkinSwitcherPlugin extends Plugin {
 
   syncBody() {
     const skin = this.settings.skin;
+    if (skin !== 'hype' && this.repatternTimer) {
+      clearTimeout(this.repatternTimer);
+      if (this.pendingTimers) this.pendingTimers.delete(this.repatternTimer);
+      this.repatternTimer = null;
+    }
     for (const body of this.bodies()) {
       body.classList.remove(...SKIN_CLASSES);
       if (skin !== 'none') body.classList.add('skin-' + skin);
+      if (skin !== 'hype') body.classList.remove('hype-repattern');
       body.classList.toggle('swiss-guides', skin === 'swiss' && !!this.settings.guides);
       body.classList.toggle('glass-drift', skin === 'glass' && !!this.settings.drift && !reducedMotion());
     }
@@ -2364,6 +2371,12 @@ module.exports = class SkinSwitcherPlugin extends Plugin {
     this.lastPatA = a;
     const [imgA, sizeA] = a(pick(inks), Math.round(rand(10, 18)));
     const [imgB, sizeB] = b(pick(inks), Math.round(rand(8, 13)));
+    if (this.repatternTimer) {
+      clearTimeout(this.repatternTimer);
+      if (this.pendingTimers) this.pendingTimers.delete(this.repatternTimer);
+      this.repatternTimer = null;
+    }
+    let flashed = false;
     for (const body of this.bodies()) {
       body.style.setProperty('--hy-pat-a', imgA);
       body.style.setProperty('--hy-pat-a-size', sizeA);
@@ -2374,7 +2387,17 @@ module.exports = class SkinSwitcherPlugin extends Plugin {
         body.classList.remove('hype-repattern');
         void body.offsetWidth;
         body.classList.add('hype-repattern');
+        flashed = true;
       }
+    }
+    if (flashed) {
+      const id = setTimeout(() => {
+        if (this.pendingTimers) this.pendingTimers.delete(id);
+        if (this.repatternTimer === id) this.repatternTimer = null;
+        for (const body of this.bodies()) body.classList.remove('hype-repattern');
+      }, 480);
+      this.repatternTimer = id;
+      if (this.pendingTimers) this.pendingTimers.add(id);
     }
   }
 

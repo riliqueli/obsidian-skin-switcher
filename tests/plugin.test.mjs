@@ -65,6 +65,8 @@ test('source, CSS & built bundle pass Obsidian security, scoping, and privacy co
   const css = files.find((f) => f.rel === 'styles.css').content;
   assert.ok(!/^\.dataview\b/m.test(css), 'Dataview CSS must be scoped to active skin classes');
   assert.ok(!/obsidian-banner/.test(css), 'Third-party banner plugin CSS overrides must not be shipped');
+  assert.ok(!/body\.hype-repattern\b/.test(css), 'hype-repattern selector must be scoped to body.skin-hype.hype-repattern');
+  assert.ok(!/animation:\s*hype-repattern[^;]*\b(both|forwards)\b/.test(css), 'hype-repattern animation must not persist opacity: 1 via forwards/both fill-mode');
 });
 
 test('every palette defined in src/main.js has matching en/zh translation keys', () => {
@@ -109,17 +111,25 @@ test('built main.js preserves openFile errors, restores forcedDark, and refreshe
   const origDoc = global.document;
   let darkMode = false;
   const themeHistory = [];
-  const makeBody = () => ({
-    classList: {
-      contains: (c) => c === 'theme-dark' && darkMode,
-      remove: () => {},
-      add: () => {},
-      toggle: () => {},
-    },
-    style: { setProperty: () => {}, removeProperty: () => {} },
-    dataset: {},
-    querySelectorAll: () => [],
-  });
+  const makeBody = () => {
+    const classes = new Set();
+    return {
+      classList: {
+        contains: (c) => (c === 'theme-dark' ? darkMode : classes.has(c)),
+        remove: (...names) => names.forEach((n) => classes.delete(n)),
+        add: (...names) => names.forEach((n) => classes.add(n)),
+        toggle: (n, force) => {
+          if (force === undefined) {
+            if (classes.has(n)) classes.delete(n); else classes.add(n);
+          } else if (force) classes.add(n);
+          else classes.delete(n);
+        },
+      },
+      style: { setProperty: () => {}, removeProperty: () => {} },
+      dataset: {},
+      querySelectorAll: () => [],
+    };
+  };
   global.document = {
     body: makeBody(),
     documentElement: { dataset: {} },
@@ -185,6 +195,13 @@ test('built main.js preserves openFile errors, restores forcedDark, and refreshe
     plugin.settings.palette.swiss = 'cobalt';
     plugin.applyPalette();
     assert.equal(plugin.artColors.ac, '#1f45c8');
+
+    // 3b. Leaving Neo Pop clears transient hype-repattern class so Kanso sidebar opacity stays intact
+    global.document.body.classList.add('hype-repattern');
+    plugin.settings.skin = 'kanso';
+    plugin.syncBody();
+    assert.equal(global.document.body.classList.contains('hype-repattern'), false);
+    assert.equal(global.document.body.classList.contains('skin-kanso'), true);
 
     // 4. noteTransition preserves openFile rejections instead of swallowing them
     const fakeHost = {

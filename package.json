@@ -1,6 +1,6 @@
 {
   "name": "obsidian-skin-switcher",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Six artistic UI skins for Obsidian with 50+ curated palettes, custom colors, View Transition animations, weather effects, and interactive widgets.",
   "main": "main.js",
   "scripts": {

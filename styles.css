@@ -794,9 +794,9 @@ body.skin-hype .workspace-split:is(.mod-left-split, .mod-right-split)::after {
   mask-image: linear-gradient(var(--hy-fade), transparent 12%, #000 42%, transparent 96%);
 }
 /* 换花样时闪两下 */
-body.hype-repattern .workspace-split:is(.mod-left-split, .mod-right-split)::before,
-body.hype-repattern .workspace-split:is(.mod-left-split, .mod-right-split)::after {
-  animation: hype-repattern .42s steps(1) both;
+body.skin-hype.hype-repattern .workspace-split:is(.mod-left-split, .mod-right-split)::before,
+body.skin-hype.hype-repattern .workspace-split:is(.mod-left-split, .mod-right-split)::after {
+  animation: hype-repattern .42s steps(1);
 }
 @keyframes hype-repattern {
   0%   { opacity: 0; }
@@ -3226,7 +3226,7 @@ body.skin-aether .mod-root .workspace-leaf-content:has(> .art-panel) { display: 
 body.skin-aether .mod-root .workspace-leaf-content:has(> .art-panel) > .view-header { grid-row: 1; grid-column: 1; }
 body.skin-aether .mod-root .workspace-leaf-content:has(> .art-panel) > .view-content { grid-row: 2; grid-column: 1; min-height: 0; height: auto; }
 body.skin-aether .mod-root .workspace-leaf-content > .art-panel {
-  grid-row: 2; grid-column: 1; align-self: start; height: 22%; min-height: 150px; z-index: 5; pointer-events: none;
+  grid-row: 2; grid-column: 1; align-self: start; height: 22%; min-height: 150px; max-height: 216px; z-index: 5; pointer-events: none;
   display: flex; align-items: flex-start; justify-content: space-between; padding: 6px 26px 0; border: 0; overflow: hidden; animation: none;
   background:
     linear-gradient(var(--art-a), var(--art-a)) 0 calc(100% - 14px) / 100% 2px no-repeat,
@@ -3243,7 +3243,7 @@ body.skin-aether .mod-root .art-panel-eyebrow { color: var(--art-a); }
 body.skin-aether .mod-root :is(.art-panel-title, .art-panel-hint) { display: none; }
 body.skin-aether .mod-root button.art-orb { flex: 0 0 22px; width: 22px; height: 22px; opacity: 1; color: var(--art-a); pointer-events: auto; }
 body.skin-aether .mod-root .art-reading-rail { top: 0; bottom: auto; }
-body.skin-aether .mod-root .workspace-leaf-content:has(> .art-panel) :is(.markdown-source-view .cm-sizer, .markdown-preview-sizer) { padding-top: clamp(168px, 23vh, 230px); }
+body.skin-aether .mod-root .workspace-leaf-content:has(> .art-panel) :is(.markdown-source-view .cm-sizer, .markdown-preview-sizer) { padding-top: clamp(168px, 23vh, 240px); }
 body.skin-aether .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content {
   background:
     radial-gradient(circle at 0 50%, var(--art-b) 0 46px, transparent 47px) 0 78% / 46px 92px no-repeat,
