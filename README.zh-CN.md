@@ -8,6 +8,8 @@
 
 **Skin Switcher** 为 Obsidian 提供 **6 套视觉设计师打造的艺术界面皮肤**、**53 套精选配色方案**、实时自选调色盘、View Transition 切换笔记转场、动态天气画布与交互式工作区小装置——完全自包含，停用后自动无损恢复你原本使用的主题。
 
+![六套浅色艺术皮肤一键切换演示](https://raw.githubusercontent.com/riliqueli/obsidian-skin-switcher/main/docs/demos/01-hero-six-light-skins.gif)
+
 > **配套插件推荐：** 与 **[Art Pomodoro（艺术番茄钟）](https://github.com/riliqueli/obsidian-art-pomodoro)** 天然联动——番茄钟的进度图形、置顶悬浮窗与 Web Audio 合成提示音会自动跟随当前激活的皮肤切换外观与音色。
 
 ---
@@ -22,6 +24,25 @@
 | **侘寂纸境** | 东方留白美学、和纸肌理、克制朱砂点缀 | 4 种随机和纸纹、町屋 / 山水 / 器物线稿、圆窗朱日墨环、圆相与朱印勾选动效 | 9 |
 | **噪点街机** | 复古点阵像素风、阅读区 + 图形栏分栏排版 | 可点击改数值的 **RPG 像素道具栏**（HP / 金币 / 等级 / 关卡）、点阵放映机与游戏梗滚动条 | 9 |
 | **以太圣所** | 哥特圆拱廊柱、玫瑰花窗、星盘轨道几何 | 镂空透明圆拱廊柱顶栏、右侧栏整面花窗与倾泻柔光、可点击变速旋转的**星盘** | 9 |
+
+---
+
+## 交互动效实机演示
+
+### 切换笔记专属转场 + Todo 勾选互动特效
+每套皮肤拥有独立的笔记切换 View Transition、侧栏肌理刷新与任务勾选动画（毛玻璃柔光波纹、潮酷表情喷发、瑞士几何碎片、侘寂朱红圆相笔触、街机连击提示）：
+
+![笔记切换转场与 Todo 勾选动效](https://raw.githubusercontent.com/riliqueli/obsidian-skin-switcher/main/docs/demos/02-note-transitions-and-todo-fx.gif)
+
+### 动态天气、瑞士坐标参考线与侘寂圆窗涟漪
+在**毛玻璃**中切换细雨 / 霜雪 / 盛夏天气并伴随光标柔光，在**瑞士网格**中开启实时十字坐标线并点击切换构成艺术，在**侘寂纸境**中轻点圆窗印章与纸面扩散墨纹涟漪：
+
+![毛玻璃天气、瑞士参考线与侘寂印章涟漪](https://raw.githubusercontent.com/riliqueli/obsidian-skin-switcher/main/docs/demos/03-interactive-glass-swiss-kanso.gif)
+
+### 街机可点 RPG 道具、圣所星盘与潮酷可拖拽 ASCII 小窗
+在**噪点街机**右侧图形栏点击像素道具实时触发血量 / 金币 / 升级反馈，在**以太圣所**点击星盘扩散金色光环，在**现代潮酷**切换 ASCII 小游戏并自由拖拽挂件位置：
+
+![街机 RPG 道具、圣所星盘与潮酷可拖拽挂件](https://raw.githubusercontent.com/riliqueli/obsidian-skin-switcher/main/docs/demos/04-interactive-arcade-aether-pop.gif)
 
 ---
 
@@ -74,6 +95,13 @@ npm run build
 # 运行双语键完整性、manifest 与 Obsidian 审核合规测试
 npm test
 ```
+
+## 更多开源工具（riliqueli）
+
+- **[Art Pomodoro（艺术番茄钟）](https://github.com/riliqueli/obsidian-art-pomodoro)** — 与 6 套皮肤联动的 Obsidian 番茄钟，内置 Web Audio 合成提示音、桌面置顶悬浮窗与多设备无冲突 Markdown 日志。
+- **[RefBoard](https://github.com/riliqueli/refboard)** — 开源视觉参考图画板（PureRef 开源替代），支持桌面原图直接外拖进 PS/Blender 与基于 Cloudflare 免费层的平板 S Pen 云同步。
+- **[DailyPress](https://github.com/riliqueli/dailypress)** — 自托管杂志感离线 PWA 阅读器，支持 SM-2 间隔重复与 Obsidian 字节级无损回写。
+- **[AI Workspace Switcher](https://github.com/riliqueli/ai-workspace-switcher)** — 零依赖本地 AI 工作区切换器与 Cloudflare 免费层用量看板。
 
 ## 开源协议
 

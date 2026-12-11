@@ -8,6 +8,8 @@
 
 **Skin Switcher** brings **6 distinct, graphic-designer-crafted UI skins**, **53 curated palettes**, live custom color pickers, View Transition note animations, ambient weather effects, and interactive workspace widgets directly into Obsidian — completely self-contained and non-destructive to your existing theme.
 
+![Six Light Artistic Skins Switching Demo](https://raw.githubusercontent.com/riliqueli/obsidian-skin-switcher/main/docs/demos/01-hero-six-light-skins.gif)
+
 > **Companion plugin:** Pairs seamlessly with **[Art Pomodoro](https://github.com/riliqueli/obsidian-art-pomodoro)** — a Pomodoro timer whose progress dial, floating window, and synthesized Web Audio chimes automatically adapt to whichever skin is active.
 
 ---
@@ -23,7 +25,24 @@
 | **Noise Arcade** | Retro pixel-art split layout & crisp stepped animations | Note **Graphic Column** with clickable pixel RPG items (HP / Coins / LV / Stage), dot-matrix game projector & marquee | 9 |
 | **Aether Sanctum** | Architectural colonnades, stained-glass rose window, celestial geometry | Archway header colonnade, stained-glass right sidebar with soft light beams, clickable rotating **Astrolabe** | 9 |
 
-*(Add your own vault screenshots in `docs/screenshots/` using clean public sample notes before publishing.)*
+---
+
+## Interactive Showcase
+
+### Note Transitions & Task Completion FX
+Switching notes triggers skin-specific View Transitions and layout motifs, while checking off tasks fires signature visual feedback (Frosted Glass ripples, Neo Pop emoji bursts, Swiss geometric shards, Kanso enso brush strokes, and Arcade combo popups):
+
+![Note Transitions and Todo Checkbox FX](https://raw.githubusercontent.com/riliqueli/obsidian-skin-switcher/main/docs/demos/02-note-transitions-and-todo-fx.gif)
+
+### Weather FX, Swiss Crosshair Guides & Kanso Ink Seal
+Cycle full-window Weather FX (`Drizzle` / `Frost` / `Summer`) with ambient cursor light in **Frosted Glass**, track live coordinate hairlines and generative Bauhaus art in **Swiss Grid**, and tap the circular ink window in **Kanso Paper** for quiet ink-wash ripples:
+
+![Glass Weather, Swiss Guides and Kanso Ink Seal](https://raw.githubusercontent.com/riliqueli/obsidian-skin-switcher/main/docs/demos/03-interactive-glass-swiss-kanso.gif)
+
+### Clickable Arcade RPG Items, Aether Astrolabe & Draggable ASCII Widget
+Click pixel RPG items in **Noise Arcade**'s split graphic column for live HP / Coin / Level popups, tap the celestial orb in **Aether Sanctum** for golden light rings, and switch mini-games or drag the **ASCII Arcade** corner widget in **Neo Pop**:
+
+![Noise Arcade RPG, Aether Astrolabe and Neo Pop Draggable Widget](https://raw.githubusercontent.com/riliqueli/obsidian-skin-switcher/main/docs/demos/04-interactive-arcade-aether-pop.gif)
 
 ---
 
@@ -84,6 +103,13 @@ npm run build
 # Run i18n parity, manifest, and Obsidian compliance checks
 npm test
 ```
+
+## More Open-Source Tools by riliqueli
+
+- **[Art Pomodoro](https://github.com/riliqueli/obsidian-art-pomodoro)** — Skin-adaptive Pomodoro timer for Obsidian with Web Audio chimes, always-on-top floating window, and multi-device Markdown logs.
+- **[RefBoard](https://github.com/riliqueli/refboard)** — Open-source visual reference board (PureRef alternative) with native desktop drag-out and free self-hosted Cloudflare cloud sync for tablet S Pen sketching.
+- **[DailyPress](https://github.com/riliqueli/dailypress)** — Self-hosted editorial PWA reader with SM-2 spaced repetition and byte-faithful Obsidian writeback.
+- **[AI Workspace Switcher](https://github.com/riliqueli/ai-workspace-switcher)** — Zero-dependency local AI CLI workspace switcher & Cloudflare Free-Tier quota monitor.
 
 ## License
 
