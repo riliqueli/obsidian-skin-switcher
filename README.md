@@ -52,16 +52,16 @@ Click pixel RPG items in **Noise Arcade**'s split graphic column for live HP / C
 - **53 curated palettes + live Custom Color Picker:** Every skin includes 8–9 hand-tuned palettes plus real-time custom color pickers with instant preview.
 - **Skin-aware View Transitions:** Each skin has its own set of randomized full-screen switch transitions and per-note transitions (`prefers-reduced-motion` is always respected).
 - **Interactive task completion FX:** Checking off tasks triggers skin-matched animations (glass bubbles/ripples, Swiss geometric shards, Kanso ink brush/enso, Noise Arcade `+100` coin / combo popups, Aether light rays).
-- **Performance tuned for 4K / HiDPI displays:** Zero-crash GPU/canvas throttling (automatically pauses ambient canvas loops when the window is hidden or minimized).
+- **Performance tuned for HiDPI / 4K displays:** Resolution- and frame-capped canvases (1× DPR cap on fullscreen art layers, throttled when unfocused, and paused automatically when the window is hidden or minimized).
 - **Bilingual UI (English & 简体中文):** Automatically follows your Obsidian language setting, with a manual override in **Settings -> Skin Switcher**.
 
 ---
 
 ## Installation
 
-### Option 1: Obsidian Community Plugins *(once listed)*
-1. Open **Settings -> Community plugins -> Browse**.
-2. Search for **Skin Switcher**, click **Install**, and **Enable**.
+### Option 1: Obsidian Community Directory *(Live)*
+1. Open **[Skin Switcher on Obsidian Community](https://community.obsidian.md/plugins/skin-switcher)** and click **Add to Obsidian** (or install inside Obsidian once your client directory syncs).
+2. Enable **Skin Switcher** in **Settings -> Community plugins**.
 
 ### Option 2: BRAT (Beta Reviewers Auto-update Tester)
 1. Install the [BRAT](https://github.com/TfTHacker/obsidian42-brat) community plugin.
